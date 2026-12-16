@@ -32,3 +32,18 @@ Both commands should exit successfully. For music files you intend to share in i
 - [Melo-MEI](../notation/mei/README.md) documents the direct MEI conversion and validators.
 - [Melo-SmuFL](../notation/smufl/README.md) documents the proposed glyphs and implementation.
 - For corpus adapters, run `python -m tools.tims_to_melo --help` and the selected subcommand's `--help`. Input corpora and analyses must be supplied separately. The toolchain does not convey a license to any corpus.
+
+## Validate the TiMS-to-MeloPresto research authority
+
+The repository includes the 144-file, MeloPresto-authored research authority
+under `research/tims_to_melopresto/`, including its `.license` sidecars. The
+third-party source corpora remain outside the repository. Run the offline
+checker from the repository root:
+
+```sh
+python tools/check_tims_to_melo_data.py --root research/tims_to_melopresto --mode incremental
+```
+
+The unit-test smoke check runs the same command against this real checked-in
+authority. Use `--mode final` only after populating the restricted local
+partition described by `research/tims_to_melopresto/restricted-data.md`.
