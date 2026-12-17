@@ -16,9 +16,16 @@ fi
 
 cd "$(dirname "$0")/../.."
 mkdir -p "$out"
-mkdir "$out/isolated-home"
-python -m tools.musicxml_to_melo.cli stock tools/tests/fixtures/tims_to_midi_c_major.musicxml \
-    --output "$out/exercise.melo.musicxml" --analysis "$out/analysis.local.json" > "$out/converter.local.log"
+mkdir "$out/isolated-home" "$out/tmp"
+export TMPDIR="$out/tmp"
+export CARGO_TARGET_DIR="$out/cargo-target"
+cargo build --manifest-path Libraries/melo/Cargo.toml --locked --release -p melo-api --example chord_name
+export MELO_CHORD_NAME_PROGRAM="$CARGO_TARGET_DIR/release/examples/chord_name"
+if ! python -m tools.musicxml_to_melo.cli stock tools/tests/fixtures/tims_to_midi_c_major.musicxml \
+    --output "$out/exercise.melo.musicxml" --analysis "$out/analysis.local.json" > "$out/converter.local.log"; then
+    echo "Stock conversion failed. See analysis.local.json and converter.local.log in the output directory." >&2
+    exit 1
+fi
 export XML_CATALOG_FILES="$PWD/notation/musicxml/schema/catalog.xml"
 xmllint --nonet --noout --schema notation/musicxml/schema/musicxml.xsd "$out/exercise.melo.musicxml"
 python notation/musicxml/tests/schematron.py notation/musicxml/tests/validations/melo.xsl "$out/exercise.melo.musicxml"
