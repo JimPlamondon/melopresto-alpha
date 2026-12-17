@@ -5,6 +5,7 @@ Keep music, editions, recordings and analytical annotations checked into the pub
 | Input | Provenance and rights |
 | --- | --- |
 | `tools/tests/fixtures/stock_musicxml_c_major.musicxml` | Original test exercise; CC0-1.0 in the file. |
+| `tools/tests/fixtures/tims_to_midi_c_major.musicxml` | First-party derivative of the C-major contract test by Jim Plamondon, with explicit tempo and instrument. Input and generated musical test material: CC0-1.0. Input SHA-256: `8cabf653cc6034ee2b4843acdd193b4a85241031aceb6b1eb99a9628b1f81bab`. |
 | `notation/musicxml/tests/files/accidentals.musicxml` | Original synthetic vector, one test note for each accidental value/SMuFL identifier under test. No performance or third-party arrangement; CC0-1.0 in the file. |
 | Five `openscore-lieder-*` MEI fixture packages | Exact edition and analysis Git object IDs in [MEI fixture notices](../notation/mei/fixtures/NOTICE.md); CC0-1.0. |
 
